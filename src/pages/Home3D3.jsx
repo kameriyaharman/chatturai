@@ -41,10 +41,10 @@ async function buildTargets() {
   let px = [];
   try { px = samplePixels(await loadImage(thumbUrl(REEL_ID)), 160, 90, () => true); } catch { /* grey screen */ }
   for (let i = 0; i < COUNT; i++) {
-    const s = px.length ? px[(Math.random() * px.length) | 0] : [Math.random() * 160, Math.random() * 90, 0.5, 0.5, 0.5];
-    const x = (s[0] / 160 - 0.5) * 16 + jit() * 0.06, y = -(s[1] / 90 - 0.5) * 9 + jit() * 0.06;
+    const s = px.length ? px[i % px.length] : [Math.random() * 160, Math.random() * 90, 0.5, 0.5, 0.5];
+    const x = (s[0] / 160 - 0.5) * 16 + jit() * 0.03, y = -(s[1] / 90 - 0.5) * 9 + jit() * 0.03;
     P[1].set([x, y, -Math.abs(x) * 0.08 + jit() * 0.1], i * 3);
-    const boost = 1.25; C[1].set([Math.min(1, s[2] * boost), Math.min(1, s[3] * boost), Math.min(1, s[4] * boost)], i * 3);
+    const boost = 1.45; C[1].set([Math.min(1, s[2] * boost), Math.min(1, s[3] * boost), Math.min(1, s[4] * boost)], i * 3);
   }
 
   /* 2 · the globe (rotated in the shader) */
