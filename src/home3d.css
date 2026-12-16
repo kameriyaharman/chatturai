@@ -17,7 +17,8 @@
 @keyframes wheel{50%{background-position:center 16px}}
 
 .v2 .h3d-work{min-height:260vh!important}
-.v2 .h3d-panel{position:sticky;top:18vh;max-width:430px;padding:clamp(22px,2.6vw,34px);border-radius:16px;
+.v2 .h3d-work .shell{position:sticky;top:16vh}
+.v2 .h3d-panel{max-width:430px;padding:clamp(22px,2.6vw,34px);border-radius:16px;
   background:rgba(12,12,13,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(244,241,235,.1)}
 .v2 .h3d-panel h2{font-size:clamp(48px,5.4vw,86px)}
 .v2 .h3d-panel p{color:rgba(244,241,235,.75);margin:16px 0 18px}
@@ -40,7 +41,8 @@
 
 @media (max-width:800px){
   .v2 .h3d-hero h1{font-size:clamp(44px,12.5vw,90px)}
-  .v2 .h3d-panel{max-width:none;top:auto;bottom:0;position:sticky;margin-top:60vh}
+  .v2 .h3d-work .shell{top:auto;bottom:16px;padding-top:62vh}
+  .v2 .h3d-panel{max-width:none}
   .v2 .h3d-tip{display:none}
 }
 @media (prefers-reduced-motion:reduce){.v2 .h3d-hint::before{animation:none}}
