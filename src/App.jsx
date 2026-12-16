@@ -7,6 +7,7 @@ import HomeC from './pages/HomeC';
 import HomeD from './pages/HomeD';
 import Versions from './pages/Versions';
 import Home5 from './pages/Home5';
+import Home3D from './pages/Home3D';
 import Portfolio2 from './pages/Portfolio2';
 import About2 from './pages/About2';
 import Contact from './pages/Contact';
@@ -17,6 +18,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home2 />} />
+        <Route path="home-3d" element={<Home3D />} />
         <Route path="home-5" element={<Home5 />} />
         <Route path="home-1" element={<HomeA />} />
         <Route path="home-2" element={<HomeB />} />

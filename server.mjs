@@ -11,7 +11,7 @@ import { handleApi } from './api.mjs';
 const ORIGIN = process.env.LEGACY_ORIGIN || 'https://chatturai.com';
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
-const ROUTES = new Set(['/home-5', '/home-1', '/home-2', '/home-3', '/home-4', '/versions', '/portfolio', '/about-us', '/contact', '/privacy-policy', '/terms-condition']);
+const ROUTES = new Set(['/home-3d', '/home-5', '/home-1', '/home-2', '/home-3', '/home-4', '/versions', '/portfolio', '/about-us', '/contact', '/privacy-policy', '/terms-condition']);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json' };
 
 function sendFile(res, file, status = 200) {
@@ -57,6 +57,14 @@ http.createServer(async (req, res) => {
     if (ROUTES.has(p)) return sendFile(res, path.join(DIST, p.slice(1) + '.html'));
     if (p === '/book-a-call') return sendFile(res, path.join(DIST, 'book-a-call.html'));
     if (p === '/admin' || p.startsWith('/admin/')) return sendFile(res, path.join(DIST, 'admin.html'));
+
+    // film stills for the 3D page, served same-origin so WebGL can use them as textures
+    const mt = p.match(/^\/mux-thumb\/([A-Za-z0-9]+)$/);
+    if (mt) {
+      const up = await fetch(`https://image.mux.com/${mt[1]}/thumbnail.jpg?width=640&height=360&fit_mode=smartcrop&time=6`);
+      res.writeHead(up.status, { 'Content-Type': up.headers.get('content-type') || 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+      return res.end(Buffer.from(await up.arrayBuffer()));
+    }
 
     // React's own JS bundle
     const file = path.join(DIST, path.normalize(url.pathname));

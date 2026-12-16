@@ -5,6 +5,7 @@ import App from './App';
 import './v2.css';
 import './variants.css';
 import './v5.css';
+import './home3d.css';
 
 const root = document.getElementById('root');
 const app = (
