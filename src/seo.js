@@ -6,6 +6,16 @@ export const PAGES = {
     description:
       'ChatturAI crafts high-impact AI ads, video campaigns, and brand storytelling. From idea to implementation—AI ad videos, creative strategy, and cinematic content that converts.',
   },
+  '/home-3d-2': {
+    body: 'v2', noindex: true,
+    title: 'ChatturAI — 3D version 2 · Reel wheel',
+    description: 'A 3D home page sample for ChatturAi: films on a rotating reel.',
+  },
+  '/home-3d-3': {
+    body: 'v2', noindex: true,
+    title: 'ChatturAI — 3D version 3 · Particle morph',
+    description: 'A 3D home page sample for ChatturAi: particles that re-form on scroll.',
+  },
   '/home-3d': {
     body: 'v2', noindex: true,
     title: 'ChatturAI — 3D sample',
